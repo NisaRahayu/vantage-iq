@@ -1,0 +1,7 @@
+check,dataset,issue_count
+Duplicate customer IDs,customers,0
+Exact duplicate customer rows,customers,0
+Exact duplicate transaction rows,transactions,23
+Missing customer IDs,customers,0
+Missing transaction customer IDs,transactions,0
+Unmatched customer IDs,transactions,0

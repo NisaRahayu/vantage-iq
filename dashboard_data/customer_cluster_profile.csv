@@ -1,0 +1,5 @@
+cluster,customer_count,avg_recency,median_recency,avg_frequency,median_frequency,avg_monetary,median_monetary,recency_rank,frequency_rank,monetary_rank,business_segment
+0,3591,33.51991088833194,27.0,14.288777499303816,13.0,24117438.44333055,19694900.0,4.0,4.0,4.0,Inactive / At-Risk Candidates
+1,1416,1.8213276836158192,1.0,369.2542372881356,111.0,2110474312.217514,334995525.0,1.0,1.0,1.0,High-Value Active Customers
+2,2560,18.38046875,13.0,26.78125,23.0,149652696.03515625,111076000.0,3.0,2.0,2.0,Inactive / At-Risk Candidates
+3,2433,2.9284833538840935,3.0,24.452938758734074,20.0,46798710.41923551,34379750.0,2.0,3.0,3.0,Moderate Engagement Customers

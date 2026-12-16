@@ -1,0 +1,9 @@
+hypothesis,test,p_value,adjusted_p_value,decision,business_evidence
+H1: Product Adoption vs Transaction Frequency,Spearman,0.6597527380191505,0.9396586910313947,Fail to reject H0,Not statistically significant
+H3: Satisfaction vs Transaction Activity,Mann-Whitney U,0.0,0.0,Reject H0,Statistically significant
+H4: Support Tickets vs Satisfaction,Spearman,0.8459938306838666,0.9396586910313947,Fail to reject H0,Not statistically significant
+H2: app_logins_frequency vs Transaction Value,Spearman,0.8243180455769126,0.9396586910313947,Fail to reject H0,Not statistically significant
+H2: feature_usage_diversity vs Transaction Value,Spearman,0.9396586910313947,0.9396586910313947,Fail to reject H0,Not statistically significant
+H5: transaction_count across clusters,Kruskal-Wallis,0.0,0.0,Reject H0,Statistically significant
+H5: total_transaction_value across clusters,Kruskal-Wallis,0.0,0.0,Reject H0,Statistically significant
+H5: recency_days across clusters,Kruskal-Wallis,0.0,0.0,Reject H0,Statistically significant

@@ -1,0 +1,21 @@
+{
+  "clean_customers_rows": 10000,
+  "clean_customers_columns": 54,
+  "clean_transactions_rows": 702229,
+  "clean_transactions_columns": 5,
+  "customer_validation": {
+    "original_rows": 10000,
+    "clean_rows": 10000,
+    "missing_customer_id": 0,
+    "duplicate_customer_id": 0
+  },
+  "transaction_validation": {
+    "original_rows": 702229,
+    "clean_rows": 702229,
+    "missing_customer_id": 0,
+    "missing_date": 0,
+    "missing_amount": 0,
+    "duplicate_occurrences": 46
+  },
+  "duplicate_flag_definition": "Duplicate on customer_id, date, amount, type; flagged, not removed in this notebook."
+}

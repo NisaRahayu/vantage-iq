@@ -1,0 +1,6 @@
+{
+    "xgboost_version": "3.4.1",
+    "sklearn_version": "1.6.1",
+    "feature_count": 16,
+    "imputer_strategy": "median"
+}

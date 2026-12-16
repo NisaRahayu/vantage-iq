@@ -1,0 +1,7 @@
+metric,value
+original_rows,702229
+clean_rows,702229
+missing_customer_id,0
+missing_date,0
+missing_amount,0
+duplicate_occurrences,46

@@ -1,0 +1,78 @@
+{
+  "source_archive": "dashboard_data.zip",
+  "source_file_count": 35,
+  "dashboard_safe_data_files": [
+    "audit_customer_missingness.csv",
+    "audit_duplicate_summary.csv",
+    "audit_outlier_report.csv",
+    "audit_quality_report.csv",
+    "behavior_activity_descriptive.csv",
+    "behavior_frequency_descriptive.csv",
+    "behavior_monetary_descriptive.csv",
+    "behavior_product_engagement.csv",
+    "cleaning_customer_validation.csv",
+    "cleaning_metadata.json",
+    "cleaning_transaction_validation.csv",
+    "cluster_profiles.csv",
+    "customer_behavior_summary.csv",
+    "customer_cluster_profile.csv",
+    "customer_prediction_scores.csv",
+    "customer_segmentation_pseudonymous.csv",
+    "day_performance (1).csv",
+    "eda_customer_descriptive_statistics.csv",
+    "eda_transaction_type_summary.csv",
+    "feature_importance.csv",
+    "hypothesis_posthoc_results.csv",
+    "hypothesis_significant_pairs.csv",
+    "hypothesis_test_summary.csv",
+    "model_cross_validation_results.csv",
+    "model_metrics.json",
+    "monthly_kpi.csv",
+    "monthly_trends.csv",
+    "rfm_segment_distribution.csv",
+    "rfm_segment_profiles.csv",
+    "transaction_type_performance (1).csv"
+  ],
+  "model_bundle": "models/finsight_high_value_model.joblib",
+  "model_bundle_keys": [
+    "model",
+    "features",
+    "model_name",
+    "target_definition",
+    "lookback_days",
+    "prediction_horizon_days"
+  ],
+  "model_features": [
+    "txn_count_30d",
+    "txn_count_60d",
+    "txn_count_90d",
+    "txn_value_30d",
+    "txn_value_60d",
+    "txn_value_90d",
+    "avg_txn_value_90d",
+    "std_txn_value_90d",
+    "max_txn_value_90d",
+    "active_days_30d",
+    "active_days_60d",
+    "active_days_90d",
+    "recency_days",
+    "distinct_types_90d",
+    "txn_frequency_ratio",
+    "txn_value_ratio"
+  ],
+  "model_type": "<class 'sklearn.pipeline.Pipeline'>",
+  "pipeline_steps": [
+    "imputer",
+    "model"
+  ],
+  "excluded_raw_identifier_files": [
+    "customer_performance.csv",
+    "customer_rfm_segmentation.csv",
+    "eda_customer_transaction_summary.csv"
+  ],
+  "notes": [
+    "The model artifact loaded in the inspection environment, but emitted scikit-learn version 1.6.1 versus current 1.8.0 compatibility warning.",
+    "XGBoost emitted a serialized-model version warning. Confirm the original notebook xgboost version and pin it for deployment.",
+    "The prediction app requires the exact 16 features and numeric values. Raw transactions are not accepted."
+  ]
+}
