@@ -1,0 +1,45 @@
+name: Streamlit App - Scheduled Health Check
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  ping-streamlit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Send HTTP request to Streamlit
+        env:
+          APP_URL: https://vantage-iq.streamlit.app
+        run: |
+          echo "Checking Streamlit application..."
+          echo "URL: $APP_URL"
+
+          HTTP_STATUS=$(curl \
+            --location \
+            --silent \
+            --show-error \
+            --output /tmp/streamlit-response.html \
+            --write-out "%{http_code}" \
+            --connect-timeout 20 \
+            --max-time 60 \
+            --retry 2 \
+            --retry-delay 5 \
+            "$APP_URL")
+
+          echo "HTTP Status: $HTTP_STATUS"
+
+          if [ "$HTTP_STATUS" -ge 200 ] && \
+             [ "$HTTP_STATUS" -lt 400 ]; then
+            echo "HTTP request completed successfully."
+          else
+            echo "Application returned an unsuccessful HTTP status."
+            exit 1
+          fi
+
+          echo "Response received successfully."
+
