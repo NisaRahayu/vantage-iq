@@ -1,9 +1,9 @@
+
 name: Streamlit App - Scheduled Health Check
 
 on:
   schedule:
     - cron: "17 */6 * * *"
-
   workflow_dispatch:
 
 jobs:
@@ -20,15 +20,12 @@ jobs:
           echo "URL: $APP_URL"
 
           HTTP_STATUS=$(curl \
-            --location \
             --silent \
             --show-error \
-            --output /tmp/streamlit-response.html \
+            --output /tmp/response.html \
             --write-out "%{http_code}" \
             --connect-timeout 20 \
             --max-time 60 \
-            --retry 2 \
-            --retry-delay 5 \
             "$APP_URL")
 
           echo "HTTP Status: $HTTP_STATUS"
@@ -37,9 +34,8 @@ jobs:
              [ "$HTTP_STATUS" -lt 400 ]; then
             echo "HTTP request completed successfully."
           else
-            echo "Application returned an unsuccessful HTTP status."
+            echo "Request failed."
+            echo "Response preview:"
+            head -c 1000 /tmp/response.html || true
             exit 1
           fi
-
-          echo "Response received successfully."
-
